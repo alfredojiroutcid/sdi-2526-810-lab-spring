@@ -3,10 +3,13 @@ package com.uniovi.sdi.sdi2526810labspring.controllers;
 import com.uniovi.sdi.sdi2526810labspring.entities.User;
 import com.uniovi.sdi.sdi2526810labspring.services.SecurityService;
 import com.uniovi.sdi.sdi2526810labspring.services.UsersService;
+import com.uniovi.sdi.sdi2526810labspring.validators.SignUpFormValidator;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,10 +19,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class UsersController {
     private final UsersService usersService;
     private final SecurityService securityService;
+    private final SignUpFormValidator signUpFormValidator;
 
-    public UsersController(UsersService usersService, SecurityService securityService) {
+    public UsersController(UsersService usersService, SecurityService securityService, SignUpFormValidator signUpFormValidator) {
         this.usersService = usersService;
         this.securityService = securityService;
+        this.signUpFormValidator = signUpFormValidator;
     }
     @GetMapping("/user/list")
     public String getListado(Model model) {
@@ -59,9 +64,17 @@ public class UsersController {
         usersService.addUser(user);
         return "redirect:/user/details/" + id;
     }
-
+    @GetMapping("/signup")
+    public String signup(Model model) {
+        model.addAttribute("user", new User());
+        return "signup";
+    }
     @PostMapping("/signup")
-    public String signup(@ModelAttribute("user") User user, Model model) {
+    public String signup(@Validated User user, BindingResult result) {
+        signUpFormValidator.validate(user, result);
+        if (result.hasErrors()) {
+            return "signup";
+        }
         usersService.addUser(user);
         securityService.autoLogin(user.getDni(), user.getPasswordConfirm());
         return "redirect:home";
