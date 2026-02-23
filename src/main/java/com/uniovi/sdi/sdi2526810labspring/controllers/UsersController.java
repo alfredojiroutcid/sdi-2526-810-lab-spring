@@ -46,6 +46,28 @@ public class UsersController {
         model.addAttribute("user", usersService.getUser(id));
         return "user/details";
     }
+    @GetMapping("/user/edit/{id}")
+    public String edit(Model model, @PathVariable Long id) {
+        model.addAttribute("user", usersService.getUser(id));
+        return "user/edit";
+    }
+
+    @PostMapping("/user/edit/{id}")
+    public String editUser(@PathVariable Long id, User user) {
+
+        User originalUser = usersService.getUser(id);
+        originalUser.setDni(user.getDni());
+        originalUser.setName(user.getName());
+        originalUser.setLastName(user.getLastName());
+        usersService.updateUser(originalUser);
+        return "redirect:/user/details/" + id;
+    }
+
+    @GetMapping("/user/list/update")
+    public String updateUsers(Model model) {
+        model.addAttribute("usersList", usersService.getUsers());
+        return "user/list :: usersTable";
+    }
 
     @GetMapping("/user/delete/{id}")
     public String delete(@PathVariable Long id) {
@@ -53,17 +75,7 @@ public class UsersController {
         return "redirect:/user/list";
     }
 
-    @GetMapping(value = "/user/edit/{id}")
-    public String getEdit(Model model, @PathVariable Long id) {
-        User user = usersService.getUser(id);
-        model.addAttribute("user", user);
-        return "user/edit";
-    }
-    @PostMapping(value = "/user/edit/{id}")
-    public String setEdit(@PathVariable Long id, @ModelAttribute User user) {
-        usersService.addUser(user);
-        return "redirect:/user/details/" + id;
-    }
+
     @GetMapping("/signup")
     public String signup(Model model) {
         model.addAttribute("user", new User());
