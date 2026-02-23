@@ -33,11 +33,16 @@ public class UsersController {
     }
     @GetMapping(value = "/user/add")
     public String getUser(Model model) {
-        model.addAttribute("usersList", usersService.getUsers());
+        model.addAttribute("user", new User());
+
         return "user/add";
     }
     @PostMapping(value = "/user/add")
-    public String setUser(@ModelAttribute User user) {
+    public String setUser( @ModelAttribute User user,BindingResult result, Model model) {
+        signUpFormValidator.validate(user, result);
+        if(result.hasErrors()) {
+            return "user/add";
+        }
         usersService.addUser(user);
         return "redirect:/user/list";
     }

@@ -3,9 +3,11 @@ package com.uniovi.sdi.sdi2526810labspring.controllers;
 import com.uniovi.sdi.sdi2526810labspring.entities.Mark;
 import com.uniovi.sdi.sdi2526810labspring.services.MarksService;
 import com.uniovi.sdi.sdi2526810labspring.services.UsersService;
+import com.uniovi.sdi.sdi2526810labspring.validators.MarkValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -13,10 +15,11 @@ public class MarksController {
 
     private final MarksService marksService;
     private final UsersService usersService;
-
-    public MarksController(MarksService marksService, UsersService usersService) {
+    private final MarkValidator markValidator;
+    public MarksController(MarksService marksService, UsersService usersService, MarkValidator markValidator) {
         this.marksService = marksService;
         this.usersService = usersService;
+        this.markValidator = markValidator;
     }
     // Mo
 
@@ -33,7 +36,11 @@ public class MarksController {
     }
 
     @PostMapping("/mark/add")
-    public String setMark(@ModelAttribute Mark mark) {
+    public String setMark(@ModelAttribute Mark mark, BindingResult result, Model model) {
+        markValidator.validate(mark, result);
+        if(result.hasErrors()) {
+            return "mark/add";
+        }
         marksService.addMark(mark);
         return "redirect:/mark/list";
     }
@@ -52,7 +59,7 @@ public class MarksController {
 
     @GetMapping(value = "/mark/add")
     public String getMark(Model model) {
-        model.addAttribute("usersList", usersService.getUsers());
+        model.addAttribute("mark", new Mark());
         return "mark/add";
     }
 
@@ -64,7 +71,11 @@ public class MarksController {
     }
 
     @PostMapping(value="/mark/edit/{id}")
-    public String setEdit(@ModelAttribute Mark mark, @PathVariable Long id){
+    public String setEdit(@ModelAttribute Mark mark, BindingResult result, Model model, @PathVariable Long id){
+        markValidator.validate(mark, result);
+        if(result.hasErrors()) {
+            return "mark/add";
+        }
         Mark originalMark = marksService.getMark(id);
         originalMark.setScore(mark.getScore());
         originalMark.setDescription(mark.getDescription());
