@@ -6,12 +6,15 @@ import com.uniovi.sdi.sdi2526810labspring.services.MarksService;
 import com.uniovi.sdi.sdi2526810labspring.services.UsersService;
 import com.uniovi.sdi.sdi2526810labspring.validators.MarkValidator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
+import org.springframework.data.domain.Pageable;import java.security.Principal;
+import java.util.LinkedList;
 
 @Controller
 public class MarksController {
@@ -34,17 +37,23 @@ public class MarksController {
      */
 
     @GetMapping("/mark/list")
-    public String getList(Model model, Principal principal, @RequestParam(value = "", required = false) String
-            searchText) {
+    public String getList(Model model, Pageable pageable,
+                          Principal principal,
+                          @RequestParam(value = "searchText", required = false) String searchText) {
+
         String dni = principal.getName();
         User user = usersService.getUserByDni(dni);
 
+        Page<Mark> marks;
+
         if (searchText != null && !searchText.isEmpty()) {
-            model.addAttribute("marksList",
-                    marksService.searchMarksByDescriptionAndNameForUser(searchText, user));
+            marks = marksService.searchMarksByDescriptionAndNameForUser(pageable, searchText, user);
         } else {
-            model.addAttribute("marksList", marksService.getMarksForUser(user));
+            marks = marksService.getMarksForUser(pageable, user);
         }
+
+        model.addAttribute("marksList", marks.getContent());
+        model.addAttribute("page", marks);
 
         return "mark/list";
     }
@@ -98,10 +107,11 @@ public class MarksController {
     }
 
     @GetMapping("/mark/list/update")
-    public String updateList(Model model,Principal principal) {
+    public String updateList(Model model, Pageable pageable, Principal principal) {
         String dni = principal.getName(); // DNI es el name de la autenticación
         User user = usersService.getUserByDni(dni);
-        model.addAttribute("marksList", marksService.getMarksForUser(user));
+        Page<Mark> marks = marksService.getMarksForUser(pageable, user);
+        model.addAttribute("marksList", marks.getContent() );
         return "mark/list :: marksTable";
     }
 
