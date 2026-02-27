@@ -3,20 +3,20 @@ package com.uniovi.sdi.sdi2526810labspring.services;
 import com.uniovi.sdi.sdi2526810labspring.entities.Mark;
 import com.uniovi.sdi.sdi2526810labspring.repositories.MarksRepository;
 import jakarta.annotation.PostConstruct;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 @Service
 public class MarksService {
 
     private final MarksRepository marksRepository;
-    private final HttpSession httpSession;
-    public MarksService(MarksRepository marksRepository, HttpSession httpSession) {
+
+    public MarksService(MarksRepository marksRepository) {
         this.marksRepository = marksRepository;
-        this.httpSession = httpSession;
     }
 
 
@@ -27,15 +27,8 @@ public class MarksService {
     }
 
     public Mark getMark(Long id) {
-        Set<Mark> consultedList = (Set<Mark>) httpSession.getAttribute("consultedList");
-        if (consultedList == null) {
-            consultedList = new HashSet<>();
-        }
-        Mark mark = marksRepository.findById(id).isPresent() ? marksRepository.findById(id).get() : new
-                Mark();
-        consultedList.add(mark);
-        httpSession.setAttribute("consultedList", consultedList);
-        return mark;
+        return marksRepository.findById(id).orElse(null);
+
     }
 
     public void addMark(Mark mark) {

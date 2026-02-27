@@ -4,15 +4,11 @@ import com.uniovi.sdi.sdi2526810labspring.entities.Mark;
 import com.uniovi.sdi.sdi2526810labspring.services.MarksService;
 import com.uniovi.sdi.sdi2526810labspring.services.UsersService;
 import com.uniovi.sdi.sdi2526810labspring.validators.MarkValidator;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.HashSet;
-import java.util.Set;
 
 @Controller
 public class MarksController {
@@ -20,13 +16,11 @@ public class MarksController {
     private final MarksService marksService;
     private final UsersService usersService;
     private final MarkValidator markValidator;
-    private final HttpSession httpSession;
-
-    public MarksController(MarksService marksService, UsersService usersService, MarkValidator markValidator, HttpSession httpSession) {
+    
+    public MarksController(MarksService marksService, UsersService usersService, MarkValidator markValidator) {
         this.marksService = marksService;
         this.usersService = usersService;
         this.markValidator = markValidator;
-        this.httpSession = httpSession;
     }
     // Mo
 
@@ -38,9 +32,6 @@ public class MarksController {
 
     @RequestMapping("/mark/list")
     public String getList(Model model) {
-        Set<Mark> consultedList = (Set<Mark>) (httpSession.getAttribute("consultedList") != null ?
-                httpSession.getAttribute("consultedList") : new HashSet<>());
-        model.addAttribute("consultedList", consultedList);
         model.addAttribute("markList", marksService.getMarks());
         return "mark/list";
     }
