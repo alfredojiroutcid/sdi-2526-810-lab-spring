@@ -33,11 +33,19 @@ public class MarksController {
      * el código, pero lo dejo así para mostrar la anotación de método.
      */
 
-    @RequestMapping("/mark/list")
-    public String getList(Model model, Principal principal){
-        String dni = principal.getName(); // DNI es el name de la autenticación
+    @GetMapping("/mark/list")
+    public String getList(Model model, Principal principal, @RequestParam(value = "", required = false) String
+            searchText) {
+        String dni = principal.getName();
         User user = usersService.getUserByDni(dni);
-        model.addAttribute("marksList", marksService.getMarksForUser(user) );
+
+        if (searchText != null && !searchText.isEmpty()) {
+            model.addAttribute("marksList",
+                    marksService.searchMarksByDescriptionAndNameForUser(searchText, user));
+        } else {
+            model.addAttribute("marksList", marksService.getMarksForUser(user));
+        }
+
         return "mark/list";
     }
 
