@@ -16,7 +16,7 @@ public class MarksController {
     private final MarksService marksService;
     private final UsersService usersService;
     private final MarkValidator markValidator;
-    
+
     public MarksController(MarksService marksService, UsersService usersService, MarkValidator markValidator) {
         this.marksService = marksService;
         this.usersService = usersService;
@@ -88,6 +88,17 @@ public class MarksController {
     public String updateList(Model model){
         model.addAttribute("markList", marksService.getMarks());
         return "mark/list :: marksTable";
+    }
+
+    @GetMapping("/mark/{id}/resend")
+    public String setResendTrue(@PathVariable Long id) {
+        marksService.setMarkResend(true, id);
+        return "redirect:/mark/list";
+    }
+    @GetMapping("/mark/{id}/noresend")
+    public String setResendFalse(@PathVariable Long id) {
+        marksService.setMarkResend(false, id);
+        return "redirect:/mark/list";
     }
 
 

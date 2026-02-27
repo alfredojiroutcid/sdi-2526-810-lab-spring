@@ -4,6 +4,8 @@ import com.uniovi.sdi.sdi2526810labspring.entities.Mark;
 import com.uniovi.sdi.sdi2526810labspring.repositories.MarksRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -30,7 +32,14 @@ public class MarksService {
         return marksRepository.findById(id).orElse(null);
 
     }
-
+    public void setMarkResend(boolean revised, Long id) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String dni = auth.getName();
+        Mark mark = marksRepository.findById(id).isPresent() ? marksRepository.findById(id).get() : new Mark();
+        if(mark.getUser().getDni().equals(dni)  ) {
+            marksRepository.updateResend(revised, id);
+        };
+    }
     public void addMark(Mark mark) {
         marksRepository.save(mark);
     }
