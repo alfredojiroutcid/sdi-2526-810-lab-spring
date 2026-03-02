@@ -12,6 +12,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -34,6 +36,7 @@ public class MarksService {
         return marksRepository.findById(id).orElse(null);
 
     }
+    @Transactional
     public void setMarkResend(boolean revised, Long id) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String dni = auth.getName();
@@ -52,7 +55,7 @@ public class MarksService {
     public Page<Mark> getMarksForUser(Pageable pageable, User user) {
         Page<Mark> marks = new PageImpl<>(new LinkedList<>());
         if (user.getRole().equals("ROLE_STUDENT")) {
-            marks = marksRepository.findAllByUser(pageable, user);
+            marks = marksRepository.findAllByUserOrderByIdAsc(pageable, user);
         }
         if (user.getRole().equals("ROLE_PROFESSOR")) {
             marks = getMarks(pageable);
@@ -63,7 +66,6 @@ public class MarksService {
     public Page<Mark> searchMarksByDescriptionAndNameForUser(Pageable pageable, String searchText, User user)
     {
         Page<Mark> marks = new PageImpl<>(new LinkedList<>());
-        searchText = "%" + searchText + "%";
         if (user.getRole().equals("ROLE_STUDENT")) {
             marks = marksRepository.searchByDescriptionNameAndUser(pageable, searchText, user);
         }
