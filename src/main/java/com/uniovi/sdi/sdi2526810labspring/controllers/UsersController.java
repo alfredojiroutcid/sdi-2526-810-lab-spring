@@ -1,10 +1,15 @@
 package com.uniovi.sdi.sdi2526810labspring.controllers;
 
+import com.uniovi.sdi.sdi2526810labspring.entities.Mark;
 import com.uniovi.sdi.sdi2526810labspring.entities.User;
+import com.uniovi.sdi.sdi2526810labspring.repositories.MarksRepository;
+import com.uniovi.sdi.sdi2526810labspring.services.MarksService;
 import com.uniovi.sdi.sdi2526810labspring.services.RolesService;
 import com.uniovi.sdi.sdi2526810labspring.services.SecurityService;
 import com.uniovi.sdi.sdi2526810labspring.services.UsersService;
 import com.uniovi.sdi.sdi2526810labspring.validators.SignUpFormValidator;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -22,12 +27,16 @@ public class UsersController {
     private final SecurityService securityService;
     private final SignUpFormValidator signUpFormValidator;
     private final RolesService rolesService;
+    private final MarksRepository marksRepository;
+    private final MarksService marksService;
 
-    public UsersController(UsersService usersService, SecurityService securityService, SignUpFormValidator signUpFormValidator, RolesService rolesService) {
+    public UsersController(UsersService usersService, SecurityService securityService, SignUpFormValidator signUpFormValidator, RolesService rolesService, MarksRepository marksRepository, MarksService marksService) {
         this.usersService = usersService;
         this.securityService = securityService;
         this.signUpFormValidator = signUpFormValidator;
         this.rolesService = rolesService;
+        this.marksRepository = marksRepository;
+        this.marksService = marksService;
     }
     @GetMapping("/user/list")
     public String getListado(Model model) {
@@ -109,11 +118,14 @@ public class UsersController {
     }
 
     @GetMapping("/home")
-    public String home(Model model) {
+    public String home(Pageable pageable, Model model) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String dni = auth.getName();
         User activeUser = usersService.getUserByDni(dni);
-        model.addAttribute("marksList", activeUser.getMarks());
+        Page<Mark> marks=marksService.getMarksForUser(pageable,activeUser);
+        model.addAttribute("marksList", marks.getContent());
+        model.addAttribute("page", marks);
+
         return "home";
     }
 }
