@@ -16,10 +16,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class UsersController {
@@ -39,9 +36,15 @@ public class UsersController {
         this.marksService = marksService;
     }
     @GetMapping("/user/list")
-    public String getListado(Model model) {
+    public String getListado(Model model,
+                             @RequestParam(value = "searchText", required = false) String searchText) {
         model.addAttribute("rolesList", rolesService.getRoles());
-        model.addAttribute("usersList", usersService.getUsers());
+        if(searchText!=null){
+            model.addAttribute("usersList", usersService.getUsersByNameOrLastName(searchText));
+        }else{
+            model.addAttribute("usersList", usersService.getUsers());
+        }
+
         return "user/list";
     }
     @GetMapping(value = "/user/add")

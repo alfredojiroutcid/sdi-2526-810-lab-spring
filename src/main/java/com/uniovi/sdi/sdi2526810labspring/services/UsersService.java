@@ -26,6 +26,10 @@ public class UsersService {
         usersRepository.findAll().forEach(users::add);
         return users;
     }
+
+    public List<User> getUsersByNameOrLastName(String searchText) {
+        return usersRepository.findByText(searchText);
+    }
     public User getUser(Long id) {
         return usersRepository.findById(id).orElse(null);
     }
