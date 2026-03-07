@@ -1,10 +1,8 @@
 package com.uniovi.sdi.sdi2526810labspring;
 
-import com.uniovi.sdi.sdi2526810labspring.pageobjects.PO_HomeView;
-import com.uniovi.sdi.sdi2526810labspring.pageobjects.PO_Properties;
-import com.uniovi.sdi.sdi2526810labspring.pageobjects.PO_SignUpView;
-import com.uniovi.sdi.sdi2526810labspring.pageobjects.PO_View;
+import com.uniovi.sdi.sdi2526810labspring.pageobjects.*;
 import org.junit.jupiter.api.*;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -130,27 +128,75 @@ class Sdi2526810LabSpringApplicationTests {
     }
 
     @Test
-    @Order(7)
-    void PR07() {
-        Assertions.assertTrue(true);
-    }
-
-    @Test
-    @Order(8)
-    void PR08() {
-        Assertions.assertTrue(true);
-    }
-
-    @Test
     @Order(9)
-    void PR09() {
-        Assertions.assertTrue(true);
+    void PR07() {
+//Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "99999990A", "123456");
+//Comprobamos que entramos en la pagina privada de Alumno
+        String checkText =  "Notas del usuario";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
     }
 
     @Test
     @Order(10)
+    void PR08() {
+//Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "99999993D", "123456");
+//Comprobamos que entramos en la pagina privada de Alumno
+        String checkText =  "Notas del usuario";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+    }
+
+    @Test
+    @Order(11)
+    void PR09() {
+//Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "99999988F", "123456");
+//Comprobamos que entramos en la pagina privada de Alumno
+        String checkText =  "Notas del usuario";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+    }
+
+    @Test
+    @Order(12)
     void PR10() {
-        Assertions.assertTrue(true);
+//Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "99999990A", "12345");
+//Comprobamos que entramos en la pagina privada de Alumno
+        String checkText =  "Identifícate";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+    }
+
+    @Test
+    @Order(13)
+    void PR11() {
+//Vamos al formulario de logueo.
+        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
+//Rellenamos el formulario
+        PO_LoginView.fillLoginForm(driver, "99999990A", "123456");
+//Comprobamos que entramos en la pagina privada de Alumno
+        String checkText =  "Notas del usuario";
+        List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
+        Assertions.assertEquals(checkText, result.get(0).getText());
+        //Buscamos el boton de desconectar
+        WebElement logoutButton = driver.findElement(By.partialLinkText("Desconectar"));
+        logoutButton.click();
+        //Comprobamos que estemos en el loggin
+        String checkText2 =  "Identifícate";
+        List<WebElement> result2 = PO_View.checkElementBy(driver, "text", checkText2);
+        Assertions.assertEquals(checkText2, result2.get(0).getText());
     }
 
 }
