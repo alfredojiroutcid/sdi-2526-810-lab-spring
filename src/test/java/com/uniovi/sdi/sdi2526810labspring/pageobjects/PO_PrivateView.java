@@ -27,23 +27,7 @@ public class PO_PrivateView extends PO_NavView{
         By boton = By.className("btn");
         driver.findElement(boton).click();
     }
-    static public void fillProfessor(WebDriver driver,String dnip,String namep, String surnamep, String categoryp){
-        SeleniumUtils.waitSeconds(driver, 5);
-        WebElement dni = driver.findElement(By.name("dni"));
-        dni.clear();
-        dni.sendKeys(dnip);
-        WebElement nombre = driver.findElement(By.name("name"));
-        nombre.clear();
-        nombre.sendKeys(namep);
-        WebElement apellido = driver.findElement(By.name("surname"));
-        apellido.clear();
-        apellido.sendKeys(surnamep);
-        WebElement categoria = driver.findElement(By.name("category"));
-        categoria.clear();
-        categoria.sendKeys(categoryp);
-        By boton = By.className("btn");
-        driver.findElement(boton).click();
-    }
+
     static public void findAndClick(WebDriver driver,String type, String Xpad,int position) {
         List<WebElement> elements = PO_View.checkElementBy(driver, type,Xpad);
         elements.get(position).click();

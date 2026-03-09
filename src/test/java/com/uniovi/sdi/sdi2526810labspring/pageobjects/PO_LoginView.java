@@ -25,14 +25,19 @@ public class PO_LoginView extends PO_NavView {
     }
 
     static public void loginAndCheck(WebDriver driver, String dnip,  String passwordp,String checkText) {
-        PO_HomeView.clickOption(driver, "login", "class", "btn btn-primary");
-        PO_LoginView.fillLoginForm(driver, dnip, passwordp);
+        PO_HomeView.
+                clickOption(driver, "login", "class", "btn btn-primary");
+        PO_LoginView.
+                fillLoginForm(driver, dnip, passwordp);
 
         List<WebElement> result = PO_View.checkElementBy(driver, "text", checkText);
 
     }
     static public void logoutAndCheck(WebDriver driver) {
-        String loginText = PO_HomeView.getP().getString("signup.message", PO_Properties.getSPANISH());
-        PO_PrivateView.clickOption(driver, "logout", "text", loginText);
+        String loginText = PO_HomeView
+                .getP()
+                    .getString("signup.message", PO_Properties.getSPANISH());
+        PO_PrivateView
+                .clickOption(driver, "logout", "text", loginText);
     }
 }
