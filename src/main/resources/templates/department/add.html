@@ -1,0 +1,66 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-spring4-4.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head"></head>
+
+<body>
+
+<nav th:replace="fragments/nav"></nav>
+<div class="container" id="main-container">
+
+  <h2>Registrar Departamento</h2>
+
+  <form class="form-horizontal" method="post" action="/departments/add" th:object="${department}">
+
+    <div class="form-group">
+      <label class="control-label col-sm-2" for="code">Código:</label>
+      <div class="col-sm-10">
+        <input type="text" class="form-control" id="code" th:field="*{code}" placeholder="code" />
+        <span class="text-danger" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="control-label col-sm-2" for="name">Nombre:</label>
+      <div class="col-sm-10">
+        <input type="text" class="form-control" id="name" th:field="*{name}" placeholder="name" />
+        <span class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="control-label col-sm-2" for="faculty">Facultad:</label>
+      <div class="col-sm-10">
+        <input type="text" class="form-control" id="faculty" th:field="*{faculty}" placeholder="faculty" />
+        <span class="text-danger" th:if="${#fields.hasErrors('faculty')}" th:errors="*{faculty}"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="control-label col-sm-2" for="phone">Teléfono:</label>
+      <div class="col-sm-10">
+        <input type="number" class="form-control" id="phone" th:field="*{phone}" placeholder="phone" />
+        <span class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="control-label col-sm-2" for="professors">Profesores:</label>
+      <div class="col-sm-10">
+        <input type="number" class="form-control" id="professors" th:field="*{professors}" placeholder="professors" />
+        <span class="text-danger" th:if="${#fields.hasErrors('professors')}" th:errors="*{professors}"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <button type="submit" class="btn btn-primary">Enviar</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<footer th:replace="fragments/footer"></footer>
+
+</body>
+</html>
